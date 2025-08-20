@@ -1,34 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+// import './App.css'
+import { WalletMultiButton } from '@solana/wallet-adapter-react-ui'
+import styles from '../styles/Home.module.css'
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div>
+      <div className={styles.actionsContainer}>
+        {false ? (
+          <div className={styles.todoInput}>
+            <div className={`${styles.todoCheckbox} ${styles.checked}`} />
+            <div className={styles.inputContainer}>
+              <form >
+                <input id={styles.inputField} type="text" placeholder='Create a new todo...' />
+              </form>
+            </div>
+            <div className={styles.iconContainer}>
+
+            </div>
+          </div>
+        ) : (
+          <button type="button" className={styles.button}>
+            Initialize
+          </button>
+        )}
+        <WalletMultiButton />
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
+
+      <div className={styles.mainContainer}>
+        {/* <Loading loading={loading}>
+          <TodoSection title="Tasks" todos={incompleteTodos} action={markTodo} />
+
+          <TodoSection title="Completed" todos={completedTodos} action={removeTodo} />
+        </Loading> */}
       </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
+    </div>
   )
 }
 
